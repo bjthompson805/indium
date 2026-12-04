@@ -15,6 +15,7 @@
 #include <indium/event.hpp>
 #include <indium/heap.hpp>
 #include <indium/counter.hpp>
+#include <indium/indirect-command-buffer.hpp>
 
 namespace Indium {
 	class CommandQueue;
@@ -342,6 +343,14 @@ namespace Indium {
 		 */
 		virtual std::shared_ptr<SharedEvent> newSharedEvent(const std::shared_ptr<SharedEventHandle>& handle) = 0;
 		virtual std::shared_ptr<Fence> newFence() = 0;
+
+		/**
+		 * An indirect command buffer of `maxCommandCount` empty commands, or null when the device cannot make
+		 * one like `descriptor` (the default: none).
+		 */
+		virtual std::shared_ptr<IndirectCommandBuffer> newIndirectCommandBuffer(const IndirectCommandBufferDescriptor& descriptor, size_t maxCommandCount, ResourceOptions options) {
+			return nullptr;
+		}
 
 		// --- counters ---
 

@@ -15,6 +15,7 @@
 #include <vector>
 
 namespace Indium {
+	class ArgumentEncoder;
 	class Device;
 	class Library;
 
@@ -402,6 +403,14 @@ namespace Indium {
 
 		/** The function constants the function declares, in no particular order. */
 		virtual const std::vector<FunctionConstantInfo>& functionConstants() const = 0;
+
+		/**
+		 * An encoder of the argument buffer the function takes at buffer index `bufferIndex`, or null when it
+		 * takes none there or the device cannot encode it (the default).
+		 */
+		virtual std::shared_ptr<ArgumentEncoder> newArgumentEncoder(size_t bufferIndex) {
+			return nullptr;
+		}
 
 		INDIUM_PROPERTY_READONLY(std::string, n, N,ame);
 	};

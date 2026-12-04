@@ -17,6 +17,7 @@ namespace Indium {
 	class DepthStencilState;
 	class SamplerState;
 	class Resource;
+	class IndirectCommandBuffer;
 
 	class RenderCommandEncoder: public CommandEncoder {
 	public:
@@ -94,6 +95,18 @@ namespace Indium {
 		 * requirements as the other form.
 		 */
 		virtual void drawIndexedPrimitives(PrimitiveType primitiveType, IndexType indexType, const std::shared_ptr<Buffer>& indexBuffer, size_t indexBufferOffset, const std::shared_ptr<Buffer>& indirectBuffer, size_t indirectBufferOffset) = 0;
+
+		/**
+		 * Runs the commands of `indirectCommandBuffer` in `range` with the encoder's state. The default: does
+		 * nothing (a device without indirect command buffers makes none).
+		 */
+		virtual void executeCommandsInBuffer(const std::shared_ptr<IndirectCommandBuffer>& indirectCommandBuffer, Range<size_t> range) {}
+
+		/**
+		 * The same, the range read by the GPU when the commands run: an MTLIndirectCommandBufferExecutionRange
+		 * (32-bit location, then length) `indirectRangeBufferOffset` bytes into `indirectRangeBuffer`.
+		 */
+		virtual void executeCommandsInBuffer(const std::shared_ptr<IndirectCommandBuffer>& indirectCommandBuffer, const std::shared_ptr<Buffer>& indirectRangeBuffer, size_t indirectRangeBufferOffset) {}
 
 		virtual void setVertexBytes(const void* bytes, size_t length, size_t index) = 0;
 		virtual void setVertexBuffer(const std::shared_ptr<Buffer>& buffer, size_t offset, size_t index) = 0;

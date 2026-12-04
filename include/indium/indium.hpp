@@ -15,6 +15,7 @@
 #include <indium/drawable.hpp>
 #include <indium/event.hpp>
 #include <indium/heap.hpp>
+#include <indium/indirect-command-buffer.hpp>
 #include <indium/init.hpp>
 #include <indium/library.hpp>
 #include <indium/linked-functions.hpp>
