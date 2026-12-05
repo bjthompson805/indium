@@ -50,6 +50,8 @@ namespace Indium {
 		size_t size = 0;
 		size_t alignment = 0;
 		std::vector<ArgumentMemberInfo> members;
+		/** The array's length for an array of buffers, textures or samplers (`[[texture(n)]]` on an array), else 1. */
+		size_t arrayLength = 1;
 	};
 
 	/**
